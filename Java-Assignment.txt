@@ -1,0 +1,116 @@
+1)FIBONACCI SERIES:-
+
+ Package Assignment1;
+ import java.util.Scanner;
+
+public class FibonacciWithLimit {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of terms (n): ");
+        int n = sc.nextInt();
+
+        int a = 0, b = 1;
+
+        System.out.print("Fibonacci Series: ");
+
+        for (int i = 1; i <= n; i++) {
+            if (a > 100) {
+                break;
+            }
+
+            System.out.print(a + " ");
+
+            int next = a + b;
+            a = b;
+            b = next;
+        }
+
+        sc.close();
+    }
+}
+
+2)PRIME FACTOR:-
+
+ Package Assignment2;
+ import java.util.Scanner;
+
+public class PrimeFactorsUnique {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number (n): ");
+        int n = sc.nextInt();
+
+        System.out.print("Prime Factors: ");
+
+        for (int i = 2; i <= n / 2; i++) {
+            
+            if (i > n / 2) {
+                break; // condition to stop if factor > n/2
+            }
+
+            if (n % i == 0) {
+                // check if i is prime
+                boolean isPrime = true;
+
+                for (int j = 2; j <= Math.sqrt(i); j++) {
+                    if (i % j == 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+
+                if (isPrime) {
+                    System.out.print(i + " ");
+                }
+            }
+        }
+
+        sc.close();
+    }
+}
+
+
+3)DIGITAL TRANSFORMATION LOGIC:
+
+Package Assignment3;
+import java.util.Scanner;
+
+public class DigitTransformation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int position = 1;
+        int result = 0;
+        int multiplier = 1;
+
+        while (n > 0) {
+            int digit = n % 10;
+            int newDigit;
+
+            if (position % 2 != 0) { // odd position
+                if (digit <= 4) {
+                    newDigit = digit * 2;
+                } else {
+                    newDigit = digit;
+                }
+            } else { // even position
+                newDigit = 1;
+            }
+
+            result = result + (newDigit * multiplier);
+
+            multiplier *= 10;
+            position++;
+            n = n / 10;
+        }
+
+        System.out.println("Transformed Number: " + result);
+
+        sc.close();
+    }
+}
